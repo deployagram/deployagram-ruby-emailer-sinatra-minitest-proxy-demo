@@ -1,6 +1,6 @@
 require_relative "test_helper"
 
-class RejectInvalidEmailRequestTest < EmailerTest
+class RejectInvalidEmailRequestTest < DeployagramTest
   def test_rejectsAnEmailThatIsNotValidJson
     response = when_a_body_that_is_not_json_is_posted
 
@@ -16,11 +16,11 @@ class RejectInvalidEmailRequestTest < EmailerTest
   private
 
   def when_a_body_that_is_not_json_is_posted
-    send_request(:post, body: "this is not json")
+    send_through_proxy(:post, body: "this is not json")
   end
 
   def when_a_get_request_is_sent
-    send_request(:get)
+    send_through_proxy(:get)
   end
 
   def then_the_response_is(status, response)
