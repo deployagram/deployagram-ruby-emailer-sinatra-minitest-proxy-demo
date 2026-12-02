@@ -1,6 +1,6 @@
 require_relative "test_helper"
 
-class ReceiveEmailTest < EmailerTest
+class ReceiveEmailTest < DeployagramTest
   EMAIL_JSON = <<~JSON.freeze
     {
       "email": "eddie@eddie.com",
@@ -19,7 +19,7 @@ class ReceiveEmailTest < EmailerTest
   private
 
   def when_the_email_is_posted
-    send_request(:post, body: EMAIL_JSON)
+    send_through_proxy(:post, body: EMAIL_JSON)
   end
 
   def then_the_response_is_no_content(response)
